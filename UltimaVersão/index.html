@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento de Salas</title>
+  <script>
+    async function addMateria(event) {
+      event.preventDefault();
+      const nomeMateria = document.getElementById('nomeMateria').value;
+      const response = await fetch('/materia', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ nomeMateria })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadMaterias();
+    }
+
+    async function removeMateria(event) {
+      event.preventDefault();
+      const idMateria = document.getElementById('removeIdMateria').value;
+      const response = await fetch('/removerMateria', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ idMateria })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadMaterias();
+    }
+
+    async function addResponsavel(event) {
+      event.preventDefault();
+      const nomeResponsavel = document.getElementById('nomeResponsavel').value;
+      const response = await fetch('/responsavel', {
+        method: 'POST',
+        headers: {
+         'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ nomeResponsavel })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadResponsaveis();
+    }
+
+    async function removeResponsavel(event) {
+      event.preventDefault();
+      const idResponsavel = document.getElementById('removeIdResponsavel').value;
+      const response = await fetch('/removerResponsavel', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ idResponsavel })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadResponsaveis();
+    }
+
+    async function addSala(event) {
+      event.preventDefault();
+      const nomeSala = document.getElementById('nomeSala').value;
+      const capacidade = document.getElementById('capacidade').value;
+      const tipo = document.getElementById('tipo').value;
+      const response = await fetch('/sala', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ nomeSala, capacidade, tipo })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadSalas();
+    }
+
+    async function removeSala(event) {
+      event.preventDefault();
+      const idSala = document.getElementById('removeIdSala').value;
+      const response = await fetch('/removerSala', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ idSala })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadSalas();
+    }
+
+    async function loadMaterias() {
+      const response = await fetch('/materias');
+      const materias = await response.json();
+      const materiasList = document.getElementById('materiasList');
+      materiasList.innerHTML = '';
+      materias.forEach(materia => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${materia.IdMateria} - ${materia.NomeMateria}`;
+        materiasList.appendChild(listItem);
+      });
+    }
+
+    async function loadResponsaveis() {
+      const response = await fetch('/responsaveis');
+      const responsaveis = await response.json();
+      const responsaveisList = document.getElementById('responsaveisList');
+      responsaveisList.innerHTML = '';
+      responsaveis.forEach(responsavel => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${responsavel.IdResponsavel} - ${responsavel.NomeProfessor}`;
+        responsaveisList.appendChild(listItem);
+      });
+    }
+
+    async function loadSalas() {
+      const response = await fetch('/salas');
+      const salas = await response.json();
+      const salasList = document.getElementById('salasList');
+      salasList.innerHTML = '';
+      salas.forEach(sala => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${sala.IdSala} - ${sala.NomeSala} - Capacidade: ${sala.Capacidade} - Tipo: ${sala.Tipo}`;
+        salasList.appendChild(listItem);
+      });
+    }
+
+    async function addAula(event) {
+      event.preventDefault();
+      const idSala = document.getElementById('idSala').value;
+      const data = document.getElementById('data').value;
+      const turno = document.getElementById('turno').value;
+      const idResponsavel = document.getElementById('idResponsavel').value;
+      const idMateria = document.getElementById('idMateria').value;
+      const response = await fetch('/aula', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ idSala, data, turno, idResponsavel, idMateria })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadAulas();
+    }
+
+    async function removeAula(event) {
+      event.preventDefault();
+      const idAula = document.getElementById('removeIdAula').value;
+      const response = await fetch('/removerAula', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ idAula })
+      });
+      const result = await response.json();
+      alert(result.message);
+      loadAulas();
+    }
+
+ async function loadAulas() {
+  const response = await fetch('/aulas');
+  const aulas = await response.json();
+  const aulasList = document.getElementById('aulasList');
+  aulasList.innerHTML = '';
+  aulas.forEach(aula => {
+    const listItem = document.createElement('li');
+    listItem.textContent = `Id: ${aula.IdAula}, Sala: ${aula.NomeSala}, Responsável: ${aula.Responsavel}, Matéria: ${aula.Materia}, Data: ${aula.Data}, Turno: ${aula.Turno}`;
+    aulasList.appendChild(listItem);
+  });
+}
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMaterias();
+      loadResponsaveis();
+      loadSalas(); 
+      loadAulas();
+    });
+  </script>
+</head>
+<body>
+  <h1>Gerenciamento de Salas</h1>
+  
+  <h2>Adicionar Matéria</h2>
+  <form onsubmit="addMateria(event)">
+    <label for="nomeMateria">Nome da Matéria:</label>
+    <input type="text" id="nomeMateria" name="nomeMateria" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <h2>Remover Matéria</h2>
+  <form onsubmit="removeMateria(event)">
+    <label for="removeIdMateria">ID da Matéria:</label>
+    <input type="number" id="removeIdMateria" name="removeIdMateria" required>
+    <button type="submit">Remover</button>
+  </form>
+  
+  <h2>Matérias Existentes</h2>
+  <ul id="materiasList"></ul>
+
+
+  <h2>Adicionar Responsável</h2>
+  <form onsubmit="addResponsavel(event)">
+    <label for="nomeResponsavel">Nome do Responsável:</label>
+    <input type="text" id="nomeResponsavel" name="nomeResponsavel" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <h2>Remover Responsável</h2>
+  <form onsubmit="removeResponsavel(event)">
+    <label for="removeIdResponsavel">ID do Responsável:</label>
+    <input type="number" id="removeIdResponsavel" name="removeIdResponsavel" required>
+    <button type="submit">Remover</button>
+  </form>
+
+  <h2>Responáveis Existentes</h2>
+  <ul id="responsaveisList"></ul>
+
+
+  <h2>Adicionar Sala</h2>
+  <form onsubmit="addSala(event)">
+    <label for="nomeSala">Nome da Sala:</label>
+    <input type="text" id="nomeSala" name="nomeSala" required>
+    <label for="capacidade">Capacidade:</label>
+    <input type="number" id="capacidade" name="capacidade" required>
+    <label for="tipo">Tipo:</label>
+    <input type="text" id="tipo" name="tipo" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <h2>Remover Sala</h2>
+  <form onsubmit="removeSala(event)">
+    <label for="removeIdSala">ID da Sala:</label>
+    <input type="number" id="removeIdSala" name="removeIdSala" required>
+    <button type="submit">Remover</button>
+  </form>
+
+  <h2>Salas Existentes</h2>
+  <ul id="salasList"></ul>
+
+  <h2>Adicionar Aula</h2>
+  <form onsubmit="addAula(event)">
+    <label for="idSala">ID da Sala:</label>
+    <input type="number" id="idSala" name="idSala" required>
+    <label for="data">Data:</label>
+    <input type="date" id="data" name="data" required>
+    <label for="turno">Turno:</label>
+    <input type="text" id="turno" name="turno" required>
+    <label for="idResponsavel">ID do Responsável:</label>
+    <input type="number" id="idResponsavel" name="idResponsavel" required>
+    <label for="idMateria">ID da Matéria:</label>
+    <input type="number" id="idMateria" name="idMateria" required>
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <h2>Remover Aula</h2>
+  <form onsubmit="removeAula(event)">
+    <label for="removeIdAula">ID da Aula:</label>
+    <input type="number" id="removeIdAula" name="removeIdAula" required>
+    <button type="submit">Remover</button>
+  </form>
+
+  <h2>Aulas Existentes</h2>
+  <ul id="aulasList"></ul>
+
+
+</body>
+</html>
